@@ -1,30 +1,47 @@
-![云南久核算力 · 工程与能源智能体 · AI agents for infrastructure and energy](/profile/assets/jiuhe-engineering.webp)
+<p>
+<picture>
+  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="/profile/assets/jiuhe-engineering-narrow-dark.webp">
+  <source media="(max-width: 680px)" srcset="/profile/assets/jiuhe-engineering-narrow.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="/profile/assets/jiuhe-engineering-dark.webp">
+  <img src="/profile/assets/jiuhe-engineering.webp" alt="云南久核算力 · 工程与能源智能体。背景为丽江石鼓一带的地形浮雕。" width="100%">
+</picture>
+</p>
 
-我们为新能源和水利工程团队开发 AI 智能体，帮助工程师查阅原始资料、核对工程量、跟进现场任务。  
+久核算力为新能源场站和水利工程团队开发智能体，主要工作包括工程资料检索、施工方案审查和材料核销。  
 We build AI agents for renewable energy operations and civil engineering.
 
+## 云枢
+
+运营人员在云枢里查看场站发电量和工程进度，对照检修记录分析发电偏差，跟进周会上分派的任务。
+
+<p>
 <picture>
+  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="/profile/assets/yunshu-narrow-dark.svg">
+  <source media="(max-width: 680px)" srcset="/profile/assets/yunshu-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="/profile/assets/yunshu-dark.svg">
-  <img src="/profile/assets/yunshu.svg" alt="01 云枢 · 云南新能源智慧工作台" width="100%">
+  <img src="/profile/assets/yunshu.svg" alt="云枢周报模拟数据。计划 4,200 MWh，实际 3,864 MWh，完成率 92%。周三发电量最低，为 408 MWh。" width="100%">
 </picture>
+</p>
 
-### 风场发电进度落后，先查什么？
+[打开云枢](https://jiuhehub.com/)（需登录） · [风场周报示例](/profile/yunshu/README.md)
 
-在云枢里，先对照发电计划完成率和设备可用率，再查同期检修记录。会后，团队可以跟踪每项任务的负责人、期限和办理进度。
+## 材料核销
 
-[打开云枢 ↗](https://jiuhehub.com/) · [场景说明](/profile/yunshu/README.md)　演示需登录
+工程人员按当期签认的工程量计算材料应耗，物资人员根据收发单和两次盘点倒算实耗。两边的数字有出入时，再查班组间的调拨记录。
 
+<p>
 <picture>
+  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="/profile/assets/channel-narrow-dark.svg">
+  <source media="(max-width: 680px)" srcset="/profile/assets/channel-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="/profile/assets/channel-dark.svg">
-  <img src="/profile/assets/channel.svg" alt="02 材料核销 · 从断面图到用量复核，示意水渠全长 25 米，签认 20 米" width="100%">
+  <img src="/profile/assets/channel.svg" alt="水渠模拟算例。图纸全长 25 米，签认 20 米。水泥应耗 12,480 kg，实耗 12,920 kg，待核差额 440 kg。" width="100%">
 </picture>
-
-### 440 公斤水泥，差在哪一笔？
-
-在这个模拟算例中，水渠全长 25 米，本期签认了 20 米。按签认量计算，水泥应耗 12,480 kg。班组盘点后倒算出实耗 12,920 kg。工程师还需要核对班组间的调拨单。
+</p>
 
 <details>
-<summary>展开复算过程 · 模拟数据</summary>
+<summary>水渠算例 · 展开 440 公斤差额的计算过程</summary>
+
+水渠全长 25 米，当期签认 20 米。按本例的断面尺寸和水泥用量系数计算。
 
 | 核对项 | 计算过程 | 结果 |
 | --- | --- | ---: |
@@ -33,14 +50,20 @@ We build AI agents for renewable energy operations and civil engineering.
 | 水泥实耗 | 期初 1,200 + 领用 14,000 − 退库 500 − 期末 1,780 | 12,920 kg |
 | 待核差额 | 实耗 − 应耗 | +440 kg |
 
-缺少期末盘点，实耗暂时留空。若找到双方已签认的 440 kg 调出记录，班组实耗随之调整，仓库无需再次扣减库存。
+如果两支班组签认的调拨单能证实其中 440 公斤已经调出，原班组的实耗就改为 12,480 公斤。仓库发料量保持不变。缺少凭据时，差额保留待核。
 
 </details>
 
 [完整算例](/profile/material-check/README.md) · [Python 源码](/profile/material-check/reconcile.py) · [测试](/profile/material-check/test_reconcile.py)
 
-### 智能体工程实践 · Engineering notes
+## 工程笔记
 
-- **资料问答**　检索前先核对阅读权限。答复附文件版本和原页，遇到相互矛盾的条款时列出两处依据。
-- **方案审查**　对照施工图与变更记录标出需要复核的引用，保留原句和修改建议，由工程师签认。
-- **工具调用**　调度器已接收任务，回执却丢了。智能体如何避免重复提交？ [本地模拟](/profile/retry-traces/README.zh-CN.md) · [Retry Traces](/profile/retry-traces/README.md)
+**资料检索**　智能体按岗位权限检索文件，引用时标明版本和页码。两份文件的规定有出入时，答复同时列出两处原文，供工程师核对。
+
+**方案审查**　工程师对照施工图和设计变更，逐条审阅智能体标出的引用和修改建议。原文与修订记录一并保留。
+
+**任务重试**　调度器收到任务后，回执可能在传输途中丢失。调度器可根据原请求编号识别重试，避免重复创建任务。 [中文](/profile/retry-traces/README.zh-CN.md) · [English](/profile/retry-traces/README.md)
+
+---
+
+<sub>封面地形取自云南丽江石鼓一带 · <a href="/profile/assets/terrain.md">USGS / Mapzen</a></sub>

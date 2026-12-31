@@ -1,30 +1,47 @@
+# 云枢 · 风场周报
+
+[进入云枢](https://jiuhehub.com/)（需登录） · [返回久核算力](https://github.com/jiuhehub)
+
+云枢是云南新能源智慧工作台。下面用一组模拟数据，展示运营人员核对发电进度和跟进检修事项的过程。
+
+<p>
 <picture>
+  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="../assets/yunshu-narrow-dark.svg">
+  <source media="(max-width: 680px)" srcset="../assets/yunshu-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/yunshu-dark.svg">
-  <img src="../assets/yunshu.svg" alt="云枢 · 云南新能源智慧工作台" width="100%">
+  <img src="../assets/yunshu.svg" alt="风场一周发电量模拟数据。周计划 4,200 MWh，实际 3,864 MWh，完成率 92%。" width="100%">
 </picture>
+</p>
 
-[打开云枢演示环境 ↗](https://jiuhehub.com/) · [返回久核算力](https://github.com/jiuhehub)
+## 本周发电量
 
-云枢把新能源场站的经营指标、工程进度和协同督办放在同一个工作台。下面用一场虚构的周例会，说明团队如何从发现问题走到核实结果。演示环境需要登录，可见功能取决于账号权限。
+本周计划发电 4,200 MWh，实际发电 3,864 MWh，少了 336 MWh。周三的缺口最大，当天实际发电 408 MWh，比日计划少 192 MWh。
 
-## 周一，先核对发电进度
+| 日期 | 计划发电量 MWh | 实际发电量 MWh | 实际减计划 MWh |
+| --- | ---: | ---: | ---: |
+| 周一 | 600 | 590 | −10 |
+| 周二 | 600 | 570 | −30 |
+| 周三 | 600 | 408 | −192 |
+| 周四 | 600 | 510 | −90 |
+| 周五 | 600 | 560 | −40 |
+| 周六 | 600 | 604 | +4 |
+| 周日 | 600 | 622 | +22 |
+| **合计** | **4,200** | **3,864** | **−336** |
 
-周报里有一座风场的发电计划完成率偏低。运营人员先在经营总览中确认统计周期和场站范围，再查看同期设备可用率。两项指标一起变化，值得查阅同期的停机和检修记录。原因还有待现场核实。
+## 检修记录核对
 
-## 例会上，把问题交给具体的人
+运营人员在经营总览中选定场站和统计周期，核对周三的设备可用率。生产运行人员再调取检修工单，对照停机时段和发电曲线。即使时间重合，也需要结合风况和限电记录核实实际影响。
 
-| 需要核实的事项 | 经办岗位 | 回会时要带的依据 |
+## 会议督办
+
+| 责任岗位 | 会后任务 | 复核依据 |
 | --- | --- | --- |
-| 检修时段是否与发电偏差重合 | 生产运行 | 检修工单及起止时间 |
-| 工程进度预警涉及哪个节点 | 工程管理 | 当期进度记录和节点计划 |
-| 处理事项何时复核 | 会议组织人 | 责任人、约定期限和办理结果 |
+| 生产运行 | 核实停机时段 | 检修工单及设备运行记录 |
+| 工程管理 | 复核进度预警 | 节点计划及现场进度记录 |
+| 会议组织人 | 跟进任务进度 | 责任人、约定期限和办理结果 |
 
-## 下次周会前，检查办理结果
+下次周会前，经办人补齐记录。运营人员核对后，将仍未查明原因的偏差留在跟进清单中。
 
-从会议督办里查看哪些事项已经办理、哪些仍在等材料。经办人补回检修记录后，运营人员再核对时间范围。若检修只能解释其中一部分偏差，未解释的部分继续跟进。
+### Wind farm operations
 
-所有场景均为说明性示例。这里没有展示实际场站、客户资料或业务数据。
-
-### Yunshu · Renewable energy workspace
-
-A weekly review starts with a shortfall against a wind farm’s generation plan. The operations team checks equipment availability and maintenance records for the same period, assigns follow-up work, then reviews the evidence at the next meeting.
+In this illustrative week, generation fell 336 MWh short of plan. Wednesday accounted for 192 MWh of the shortfall. The team compares the generation curve with equipment availability, maintenance windows, wind conditions and curtailment records before assigning a cause.

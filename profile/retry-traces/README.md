@@ -1,10 +1,10 @@
-# One timeout, two jobs?
+# Request timeouts and duplicate jobs
 
 [中文说明](README.zh-CN.md) · [Source](replay.py) · [Tests](test_replay.py)
 
 A timeout tells an agent that it has no reply. It cannot tell the agent whether the scheduler received the request. This small Python simulation lets you compare both failures.
 
-## Try it
+## Local setup
 
 Use Python 3.9 or later. The example runs locally with the standard library. It needs no API key, model, or cloud account.
 
@@ -18,7 +18,7 @@ python3 replay.py --fault none
 python3 -m unittest -v
 ```
 
-## Lose the reply
+## Retrying after a lost reply
 
 The default run creates the job, loses the reply and lets the agent retry once. Each row starts with an empty scheduler. The columns show the retry policy, the sequence of request keys, the job ID returned to the agent and the total queue size.
 
@@ -29,7 +29,7 @@ same-key | A -> A | job-01 | jobs=1
 
 The scheduler stores a mapping from each request key to the job it created. Reusing key A retrieves the original job, even when the first acknowledgment is lost. Reusing key A for a different task raises an error.
 
-## Move the fault
+## Comparing failure modes
 
 | First call | Agent sees | Jobs after a new key | Jobs after the same key |
 | --- | --- | ---: | ---: |
