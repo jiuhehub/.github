@@ -1,0 +1,211 @@
+{
+  "study": "Yunshu · Single-site annual dispatch CPU experiment",
+  "scope": "Synthetic benchmark, not an installed system performance claim. No customer data. No production deployment or model performance evaluation.",
+  "baseline": "Unmodified NumPy batch dispatch, single-site monthly and annual reporting.",
+  "candidate": "Same data, validation, export cap, postprocessing and outputs. CPU C++ AVX2 loop across independent configurations, FP64, with chronological state updates.",
+  "compiler_options": "-O3 -std=c++17 -march=native -ffp-contract=off",
+  "timing_definition": "A = NumPy, B = compiled prototype. Wall time per batch of 4,096, taken with perf_counter_ns. Ratio of medians, no runs removed.",
+  "timing": {
+    "workload": "1 synthetic site, 16 wind x 16 solar x 16 storage ratings, hourly state transitions, annual and monthly summaries, fixed seasonal caps",
+    "scenarios": 4096,
+    "hours": 8760,
+    "steps": 35880960,
+    "seed": 1701,
+    "setup": "one logical CPU pinned, one thread, 2 warmups each, then 12 alternating pairs; timings include dispatch input checks, allocations and output aggregation, exclude synthetic data generation, compilation and validation",
+    "cpu": "AMD Ryzen 7 6800H",
+    "environment": "WSL2 Ubuntu 24.04",
+    "numpy": "2.0.2",
+    "python": "3.12.3",
+    "gcc": "13.3.0",
+    "runs": [
+      {
+        "order": "AB",
+        "numpy_ms": 916.2742,
+        "compiled_ms": 99.4145
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 882.8976,
+        "compiled_ms": 88.4094
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 1012.4352,
+        "compiled_ms": 90.5691
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 950.5868,
+        "compiled_ms": 96.2631
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 928.6637,
+        "compiled_ms": 118.2043
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 931.4106,
+        "compiled_ms": 94.6206
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 954.9361,
+        "compiled_ms": 93.5687
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 944.0894,
+        "compiled_ms": 98.007
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 968.8069,
+        "compiled_ms": 120.2706
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 983.7926,
+        "compiled_ms": 107.5132
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 961.6704,
+        "compiled_ms": 82.7685
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 887.4445,
+        "compiled_ms": 84.5739
+      }
+    ],
+    "median": {
+      "numpy_ms": 947.3381,
+      "compiled_ms": 95.44185
+    },
+    "speedup": 9.92581451428278,
+    "returned_array_entries": 610328,
+    "max_abs_difference": 0,
+    "max_relative_balance_residuals": [
+      9.110812461013953e-16,
+      6.987626943014967e-16,
+      8.637663782771207e-16
+    ]
+  },
+  "replication": {
+    "workload": "1 synthetic site, 16 wind x 16 solar x 16 storage ratings, hourly state transitions, annual and monthly summaries, fixed seasonal caps",
+    "scenarios": 4096,
+    "hours": 8760,
+    "steps": 35880960,
+    "seed": 1701,
+    "setup": "one logical CPU pinned, one thread, 2 warmups each, then 12 alternating pairs; timings include dispatch input checks, allocations and output aggregation, exclude synthetic data generation, compilation and validation",
+    "cpu": "AMD Ryzen 7 6800H",
+    "environment": "WSL2 Ubuntu 24.04",
+    "numpy": "2.0.2",
+    "python": "3.12.3",
+    "gcc": "13.3.0",
+    "runs": [
+      {
+        "order": "AB",
+        "numpy_ms": 1106.8174,
+        "compiled_ms": 132.2348
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 1130.8859,
+        "compiled_ms": 158.4012
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 1106.639,
+        "compiled_ms": 108.6284
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 1294.8451,
+        "compiled_ms": 118.4987
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 1297.971,
+        "compiled_ms": 113.1163
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 1057.8159,
+        "compiled_ms": 111.2919
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 1101.5384,
+        "compiled_ms": 107.3685
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 1012.5128,
+        "compiled_ms": 112.945
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 1055.3257,
+        "compiled_ms": 108.1276
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 1039.3852,
+        "compiled_ms": 126.3028
+      },
+      {
+        "order": "AB",
+        "numpy_ms": 1070.0471,
+        "compiled_ms": 127.1864
+      },
+      {
+        "order": "BA",
+        "numpy_ms": 1152.046,
+        "compiled_ms": 115.9246
+      }
+    ],
+    "median": {
+      "numpy_ms": 1104.0886999999998,
+      "compiled_ms": 114.52045
+    },
+    "speedup": 9.640974166622641,
+    "returned_array_entries": 610328,
+    "max_abs_difference": 0,
+    "max_relative_balance_residuals": [
+      9.110812461013953e-16,
+      6.987626943014967e-16,
+      8.637663782771207e-16
+    ]
+  },
+  "verification": {
+    "state_checks": 35880960,
+    "state_difference_count": 0,
+    "all_soc_within_bounds": true,
+    "negative_control": "reset to starting state at each month boundary instead of carrying over; intentionally incorrect reference modification",
+    "configs_soc_mismatch_atol_1e-8_kWh": 3840,
+    "configs_annual_grid_mismatch_atol_1e-6_kWh": 3840,
+    "nonzero_storage_configs": 3840,
+    "extra_tests": [
+      "empty",
+      "full",
+      "no_load",
+      "no_wind",
+      "no_pv",
+      "blocked",
+      "unrestricted",
+      "no_storage",
+      "different_weather",
+      "zero_power"
+    ],
+    "configs_per_test": 100
+  },
+  "verification_method": "Separate untimed builds recorded the charge increment relative to the same initial state at each step. Arrays matched exactly. Annual and monthly dispatch arrays, including user totals and end charge, matched. Total array count includes inputs returned by the engine.",
+  "balance_order": [
+    "generation",
+    "load",
+    "storage"
+  ],
+  "illustration": "Smoothed weekly profiles of synthetic wind + solar availability for one sample configuration. The smoothing is applied only to the illustration."
+}

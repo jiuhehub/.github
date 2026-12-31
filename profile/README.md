@@ -1,69 +1,56 @@
-<p>
 <picture>
-  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="/profile/assets/jiuhe-engineering-narrow-dark.webp">
-  <source media="(max-width: 680px)" srcset="/profile/assets/jiuhe-engineering-narrow.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="/profile/assets/jiuhe-engineering-dark.webp">
-  <img src="/profile/assets/jiuhe-engineering.webp" alt="云南久核算力 · 工程与能源智能体。背景为丽江石鼓一带的地形浮雕。" width="100%">
+  <source media="(max-width: 680px)" srcset="/profile/assets/cad-hero-mobile.webp">
+  <img src="/profile/assets/cad-hero.webp" width="100%" alt="JiuheHub · AI for Physical Engineering. Cutaway of four generating units.">
 </picture>
-</p>
 
-久核算力为新能源场站和水利工程团队开发智能体，主要工作包括工程资料检索、施工方案审查和材料核销。  
-We build AI agents for renewable energy operations and civil engineering.
+[简体中文](https://github.com/jiuhehub/.github/blob/main/profile/README.zh-CN.md) · [Yunshu](https://jiuhehub.com/) · [research@jiuhehub.com](mailto:research@jiuhehub.com)
 
-## 云枢
+We build AI agents for energy and infrastructure engineering. Our work spans hydropower design, renewable energy simulation and software performance.
 
-运营人员在云枢里查看场站发电量和工程进度，对照检修记录分析发电偏差，跟进周会上分派的任务。
+## A four-unit underground powerhouse
 
-<p>
+Four generating units and their waterways share a single assembly. We check shaft spacing, pipe sections, component positions and equipment clearances.
+
 <picture>
-  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="/profile/assets/yunshu-narrow-dark.svg">
-  <source media="(max-width: 680px)" srcset="/profile/assets/yunshu-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="/profile/assets/yunshu-dark.svg">
-  <img src="/profile/assets/yunshu.svg" alt="云枢周报模拟数据。计划 4,200 MWh，实际 3,864 MWh，完成率 92%。周三发电量最低，为 408 MWh。" width="100%">
+  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="/profile/assets/cad-plant-mobile-dark.webp">
+  <source media="(max-width: 680px)" srcset="/profile/assets/cad-plant-mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="/profile/assets/cad-plant-dark.webp">
+  <img src="/profile/assets/cad-plant.webp" width="100%" alt="The powerhouse model contains 491 solids in 367 component instances. The reference model passed 368 geometric checks.">
 </picture>
-</p>
 
-[打开云枢](https://jiuhehub.com/)（需登录） · [风场周报示例](/profile/yunshu/README.md)
+## Faster wind, solar and storage simulations
 
-## 材料核销
+We tested **4,096 combinations of wind, solar and battery capacity** in Yunshu’s dispatch engine using a synthetic year of generation and demand. We computed configurations in parallel while keeping all 8,760 hours in sequence for each one.
 
-工程人员按当期签认的工程量计算材料应耗，物资人员根据收发单和两次盘点倒算实耗。两边的数字有出入时，再查班组间的调拨记录。
-
-<p>
 <picture>
-  <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="/profile/assets/channel-narrow-dark.svg">
-  <source media="(max-width: 680px)" srcset="/profile/assets/channel-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="/profile/assets/channel-dark.svg">
-  <img src="/profile/assets/channel.svg" alt="水渠模拟算例。图纸全长 25 米，签认 20 米。水泥应耗 12,480 kg，实耗 12,920 kg，待核差额 440 kg。" width="100%">
+  <source media="(max-width: 680px)" srcset="/profile/assets/energy-mobile.webp">
+  <img src="/profile/assets/energy.webp" width="100%" alt="Single-core CPU benchmark on synthetic data. The median time per batch fell from 947.3 to 95.4 ms, a 9.9× speedup. The surface shows simulated wind and solar output.">
 </picture>
-</p>
+
+All **35,880,960 hourly battery states** matched the baseline exactly.
 
 <details>
-<summary>水渠算例 · 展开 440 公斤差额的计算过程</summary>
+<summary>Inspect the CPU benchmark, the month-boundary test and all 24 timing pairs</summary>
 
-水渠全长 25 米，当期签认 20 米。按本例的断面尺寸和水泥用量系数计算。
+**Scope** · Single-site batch simulation with synthetic generation and load profiles. The surface shows how simulated wind and solar output varies by hour and season for one configuration.
 
-| 核对项 | 计算过程 | 结果 |
-| --- | --- | ---: |
-| 签认方量 | 1.92 m² × 20 m | 38.40 m³ |
-| 水泥应耗 | 38.40 m³ × 325 kg/m³ | 12,480 kg |
-| 水泥实耗 | 期初 1,200 + 领用 14,000 − 退库 500 − 期末 1,780 | 12,920 kg |
-| 待核差额 | 实耗 − 应耗 | +440 kg |
+**Implementation** · The baseline uses NumPy batch operations. A C++ prototype uses AVX2 to process several configurations at once. Both versions use double precision, carry charge forward hour by hour and share the same reporting logic.
 
-如果两支班组签认的调拨单能证实其中 440 公斤已经调出，原班组的实耗就改为 12,480 公斤。仓库发料量保持不变。缺少凭据时，差额保留待核。
+**Timing** · Both versions ran on the same logical core of an AMD Ryzen 7 6800H. After two warm-ups each, we alternated execution order across 12 pairs. The figure shows the first run, with median batch time falling from 947.3 ms to 95.4 ms. After a clean rebuild, a second set of 12 pairs measured 1,104.1 ms and 114.5 ms, a **9.6× speedup**. These timings apply only to this synthetic workload.
+
+**Negative control** · We deliberately reset each month to the initial charge for January. Annual grid purchases changed in all 3,840 configurations with batteries. The other 256 had no storage.
+
+**Verification** · Outside the timed runs, we compared hourly battery states, monthly and annual totals, and energy balances for generation, demand and storage. We also tested 10 additional conditions, including full and empty batteries and blocked exports.
+
+[Raw timings and verification results · JSON](https://github.com/jiuhehub/.github/blob/main/profile/benchmarks/dispatch.json)
 
 </details>
 
-[完整算例](/profile/material-check/README.md) · [Python 源码](/profile/material-check/reconcile.py) · [测试](/profile/material-check/test_reconcile.py)
+## Parallelizing across months
 
-## 工程笔记
-
-**资料检索**　智能体按岗位权限检索文件，引用时标明版本和页码。两份文件的规定有出入时，答复同时列出两处原文，供工程师核对。
-
-**方案审查**　工程师对照施工图和设计变更，逐条审阅智能体标出的引用和修改建议。原文与修订记录一并保留。
-
-**任务重试**　调度器收到任务后，回执可能在传输途中丢失。调度器可根据原请求编号识别重试，避免重复创建任务。 [中文](/profile/retry-traces/README.zh-CN.md) · [English](/profile/retry-traces/README.md)
+The energy left in a battery at the end of January determines how much it can deliver in February. We plan to give a coding agent several days to simulate months in parallel while preserving the charge carried across month boundaries. We will replay each revision on unseen load profiles and record runtime, the first hour of any divergence and each intervention by an engineer.
 
 ---
 
-<sub>封面地形取自云南丽江石鼓一带 · <a href="/profile/assets/terrain.md">USGS / Mapzen</a></sub>
+**[Yunshu](https://jiuhehub.com/)** is our platform for renewable energy operations and project management. Sign-in required.  
+**Research collaboration** · [research@jiuhehub.com](mailto:research@jiuhehub.com)
